@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UrbanPulse - Demo Web Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a 0%, #7e22ce 50%, #0f172a 100%);
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6, #c026d3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero .subtitle {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .incident-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .incident-btn {
+            padding: 1.5rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .incident-btn:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-color: white;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+        }
+
+        .incident-btn.active {
+            background: linear-gradient(135deg, #f97316, #dc2626);
+            border-color: white;
+            box-shadow: 0 10px 30px rgba(249, 115, 22, 0.4);
+            transform: scale(1.05);
+        }
+
+        .incident-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin: 1.5rem 0;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 0.75rem;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .upload-area {
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 1rem;
+            padding: 3rem;
+            text-align: center;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .upload-area:hover {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 1.25rem;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            border: none;
+            border-radius: 0.75rem;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature-card {
+            text-align: center;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .feature-icon {
+            width: 4rem;
+            height: 4rem;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 4rem;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 0.75rem;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 0.5rem 0;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        .report-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: rgba(234, 179, 8, 0.2);
+            color: #fbbf24;
+            border: 1px solid rgba(234, 179, 8, 0.3);
+        }
+
+        .status-resolved {
+            background: rgba(34, 197, 94, 0.2);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="tab-buttons">
+        <button class="tab-btn active" onclick="switchTab('portal')">🌆 Web Portal</button>
+        <button class="tab-btn" onclick="switchTab('admin')">⚙️ Admin Dashboard</button>
+    </div>
+
+    <!-- Web Portal Tab -->
+    <div id="portal" class="tab-content active">
+        <div class="container">
+            <div class="hero">
+                <h1>Urban<span class="gradient-text">Pulse</span></h1>
+                <p>Nền tảng Quản lý Đô thị Thông minh</p>
+                <p class="subtitle">Kết nối người dân, tối ưu vận hành, nâng tầm cuộc sống</p>
+            </div>
+
+            <div class="glass-card">
+                <h2 style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 2rem; font-size: 2rem;">
+                    📍 Báo cáo Sự cố
+                </h2>
+
+                <div class="form-group">
+                    <label>Loại sự cố</label>
+                    <div class="incident-types">
+                        <div class="incident-btn active" onclick="selectIncident(this)">
+                            <div class="incident-icon">🕳️</div>
+                            <div>Ổ gà/Đường hư</div>
+                        </div>
+                        <div class="incident-btn" onclick="selectIncident(this)">
+                            <div class="incident-icon">🗑️</div>
+                            <div>Rác thải</div>
+                        </div>
+                        <div class="incident-btn" onclick="selectIncident(this)">
+                            <div class="incident-icon">💡</div>
+                            <div>Đèn chiếu sáng</div>
+                        </div>
+                        <div class="incident-btn" onclick="selectIncident(this)">
+                            <div class="incident-icon">🛡️</div>
+                            <div>An ninh</div>
+                        </div>
+                        <div class="incident-btn" onclick="selectIncident(this)">
+                            <div class="incident-icon">🌊</div>
+                            <div>Ngập úng</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Vị trí</label>
+                    <input type="text" id="location" placeholder="Nhập địa chỉ hoặc sử dụng GPS">
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Mô tả chi tiết</label>
+                    <textarea id="description" rows="4" placeholder="Mô tả tình trạng sự cố..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Ảnh/Video</label>
+                    <div class="upload-area">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">📷</div>
+                        <p style="color: rgba(255,255,255,0.6); margin-bottom: 0.5rem;">Nhấn để tải ảnh/video</p>
+                        <p style="color: rgba(255,255,255,0.4); font-size: 0.9rem;">Tối đa 10MB</p>
+                    </div>
+                </div>
+
+                <button class="btn-primary" onclick="submitReport()">
+                    <span>📤</span>
+                    <span>Gửi Báo cáo</span>
+                </button>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">📍</div>
+                    <h3>Báo cáo Nhanh</h3>
+                    <p>Gửi báo cáo sự cố chỉ trong vài giây với GPS tự động</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>AI Thông minh</h3>
+                    <p>Hệ thống AI tự động phân loại và phân công xử lý</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Theo dõi Realtime</h3>
+                    <p>Cập nhật trạng thái xử lý sự cố theo thời gian thực</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard Tab -->
+    <div id="admin" class="tab-content">
+        <div class="container">
+            <div
+                style="background: rgba(0,0,0,0.2); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); border-radius: 1rem; padding: 1.5rem; margin-bottom: 2rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <h1>Urban<span class="gradient-text">Pulse</span></h1>
+                        <span
+                            style="padding: 0.5rem 1rem; background: rgba(59, 130, 246, 0.2); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 2rem; color: #3b82f6; font-weight: 600; font-size: 0.9rem;">Admin</span>
+                    </div>
+                    <div
+                        style="width: 3rem; height: 3rem; background: linear-gradient(135deg, #3b82f6, #c026d3); border-radius: 50%;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Tổng Báo cáo</div>
+                    <div class="stat-value">247</div>
+                    <div style="color: #4ade80;">📈 +12%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Đang Xử lý</div>
+                    <div class="stat-value">89</div>
+                    <div style="color: #fbbf24;">⏱️ Active</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Giải quyết Hôm nay</div>
+                    <div class="stat-value">34</div>
+                    <div style="color: #4ade80;">✅ Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Thời gian Trung bình</div>
+                    <div class="stat-value">2.4h</div>
+                    <div style="color: #a78bfa;">⚡ Fast</div>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <h2 style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem; font-size: 1.8rem;">
+                    📋 Báo cáo Gần đây
+                </h2>
+
+                <div class="report-item">
+                    <div style="display: flex; justify-content: between; align-items: start; margin-bottom: 1rem;">
+                        <div>
+                            <div style="font-size: 1.2rem; font-weight: 600; margin-bottom: 0.5rem;">#001 - Ổ gà</div>
+                            <div style="color: rgba(255,255,255,0.6);">📍 Đường Nguyễn Huệ, Q.1</div>
+                        </div>
+                        <span class="status-badge status-pending">Chờ xử lý</span>
+                    </div>
+                    <div style="display: flex; gap: 1rem; font-size: 0.9rem;">
+                        <span
+                            style="padding: 0.25rem 0.75rem; background: rgba(239, 68, 68, 0.2); color: #f87171; border-radius: 0.5rem;">Ưu
+                            tiên cao</span>
+                        <a href="#" style="color: #3b82f6; font-weight: 600; text-decoration: none;">Xem chi tiết →</a>
+                    </div>
+                </div>
+
+                <div class="report-item">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                        <div>
+                            <div style="font-size: 1.2rem; font-weight: 600; margin-bottom: 0.5rem;">#002 - Đèn đường
+                            </div>
+                            <div style="color: rgba(255,255,255,0.6);">📍 Đường Lê Lợi, Q.1</div>
+                        </div>
+                        <span class="status-badge"
+                            style="background: rgba(59, 130, 246, 0.2); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3);">Đang
+                            xử lý</span>
+                    </div>
+                    <div style="display: flex; gap: 1rem; font-size: 0.9rem;">
+                        <span
+                            style="padding: 0.25rem 0.75rem; background: rgba(234, 179, 8, 0.2); color: #fbbf24; border-radius: 0.5rem;">Ưu
+                            tiên trung bình</span>
+                        <a href="#" style="color: #3b82f6; font-weight: 600; text-decoration: none;">Xem chi tiết →</a>
+                    </div>
+                </div>
+
+                <div class="report-item">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                        <div>
+                            <div style="font-size: 1.2rem; font-weight: 600; margin-bottom: 0.5rem;">#003 - Rác thải
+                            </div>
+                            <div style="color: rgba(255,255,255,0.6);">📍 Đường Trần Hưng Đạo, Q.5</div>
+                        </div>
+                        <span class="status-badge status-resolved">Đã giải quyết</span>
+                    </div>
+                    <div style="display: flex; gap: 1rem; font-size: 0.9rem;">
+                        <span
+                            style="padding: 0.25rem 0.75rem; background: rgba(34, 197, 94, 0.2); color: #4ade80; border-radius: 0.5rem;">Ưu
+                            tiên thấp</span>
+                        <a href="#" style="color: #3b82f6; font-weight: 600; text-decoration: none;">Xem chi tiết →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 UrbanPulse. Tất cả quyền được bảo lưu.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Kết nối người dân, tối ưu vận hành, nâng tầm cuộc sống.</p>
+    </footer>
+
+    <script>
+        function selectIncident(element) {
+            document.querySelectorAll('.incident-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            element.classList.add('active');
+        }
+
+        function submitReport() {
+            alert('✅ Báo cáo đã được gửi!\n\nChúng tôi sẽ xử lý sớm nhất có thể.\n\nBạn sẽ nhận được thông báo khi có cập nhật.');
+        }
+
+        function switchTab(tab) {
+            // Update buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Update content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(tab).classList.add('active');
+        }
+    </script>
+</body>
+
+</html>
